@@ -1,0 +1,52 @@
+{% extends 'orders/base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-center">
+    {% for message in messages %}
+
+    <p>{{ message }}</p>
+
+    {% endfor %}
+</div>
+
+<form class="row g-3 d-flex justify-content-center" method="post" action="{% url 'orders:order'%}">
+  {% csrf_token %}
+  <div class="col-md-6">
+    <label for="inputEmail4" class="form-label">First_name</label>
+    <input type="text" class="form-control" id="first_name" name="first_name">
+  </div>
+  <div class="col-md-6">
+    <label for="inputPassword4" class="form-label">Last_name</label>
+    <input type="text" class="form-control" id="last_name" name="last_name">
+  </div>
+  <div class="col-12">
+    <label for="inputAddress" class="form-label">Email</label>
+    <input type="email" class="form-control" id="email" placeholder="1234@gmail.com" name="email">
+  </div>
+  <div class="col-12">
+    <label for="inputAddress2" class="form-label">Address </label>
+    <input type="text" class="form-control" id="address" placeholder="1465, Apartment, studio, or floor" name="address">
+  </div>
+  <div class="col-md-6">
+    <label for="inputCity" class="form-label">City</label>
+    <input type="text" class="form-control" id="City" name="city">
+  </div>
+  <div class="col-md-4">
+    <label for="inputState" class="form-label">State</label>
+    <select id="inputState" class="form-select">
+      <option selected>Choose...</option>
+      <option>...</option>
+    </select>
+  </div>
+  <div class="col-md-2">
+    <label for="inputZip" class="form-label">Zip</label>
+    <input type="text" class="form-control" id="inputZip">
+  </div>
+ 
+  <div class="col-12 d-flex justify-content-center">
+    <button type="submit" class="btn btn-primary">Order</button>
+  </div>
+</form>
+
+
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'products/base.html' %}
+
+{% block content %}
+
+<h2>Create Account </h2>
+
+{% for message in messages %}
+<p style="color: red;">{{ message }}</p>
+
+{% endfor %}
+<form action="{% url 'users:register' %}" method="post">
+    {% csrf_token %}
+    <input type="text" placeholder="Username" id="username" name="username">
+    <input type="email" placeholder="Email" id="email" name="email">
+    <input type="password" name="password1" id="password1" placeholder="password">
+    <input type="password" name="password2" id="password2" placeholder="Confirm password">
+
+    <button type="submit" class="btn btn-primary btn-sn">Register</button>
+</form>
+
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'user_profile/base.html' %}
+
+{% block content %}
+
+<main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+
+  <form class="row g-3 p-5  " method="post" action="{% url 'user_profile:update_profile'%}">
+  {% csrf_token %}
+  
+  {{ user_form.as_p }}
+  {{ profile_form.as_p }}
+  <div class="col-12">
+    <button type="submit" class="btn btn-primary">Login</button>
+  </div>
+</form>
+
+
+</main>
+
+
+{% endblock %}

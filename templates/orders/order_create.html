@@ -1,0 +1,21 @@
+{% extends 'products/base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-center">
+    {% for message in messages %}
+
+    <p>{{ message }}</p>
+
+    {% endfor %}
+</div>
+
+<div>
+    <form action="{% url 'orders:order' %}" method="post">
+        {% csrf_token %}
+        {{ form }}
+        <button type="submit">Order</button>
+    </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,28 @@
+ <nav class="navbar navbar-dark bg-dark shadow-sm">
+        
+        <div>
+
+        </div>
+       
+        <div class="rightNav">
+            
+            <ul class="navbar-nav ms=auto mb-2 mb-lg-0">
+
+                {% if user.is_authenticated %}
+            
+                <li class="item"><a class="nav-link" href="{% url 'products:index' %}">Home</a></li>
+                <li class="item"><a class="nav-link" href="{% url 'cart:index' %}">Cart</a></li>
+                <li class="item"><a class="nav-link" href="{% url 'users:logout' %}">logout</a></li>
+                
+                {% else %}
+                
+                <li class="item"><a class="nav-link" href="{% url 'users:register' %}">Register</a></li>
+                <li class="item"><a class="nav-link" href="{% url 'users:login' %}">login</a></li>
+
+                {% endif %}
+                
+            </ul>
+
+        </div>
+
+    </nav>

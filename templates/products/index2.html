@@ -1,0 +1,61 @@
+{% extends 'dashboard/base.html' %}
+
+{% block content %}
+
+<main class="col-md-9 ms-sm-auto col-lg-10 px-md-4"> 
+        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom"> 
+                <h1 class="h2">Dashboard</h1> 
+                <div class="btn-toolbar mb-2 mb-md-0"> 
+                        <div class="btn-group me-2"> 
+                                <button type="button" class="btn btn-sm btn-outline-secondary">
+                                        Share
+                                </button> 
+                                <button type="button" class="btn btn-sm btn-outline-secondary">
+                                        Export
+                                </button> 
+                        </div> 
+                        <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle d-flex align-items-center gap-1"> 
+                                <svg class="bi" aria-hidden="true">
+                                        <use xlink:href="#calendar3">
+                                                
+                                        </use>
+                                </svg>
+                                This week
+                        </button> 
+                </div> 
+        </div> 
+        
+
+    <div class="col-md-12">
+        <div class="row">
+            {% for product in products %}
+
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <a href="{% url 'products:product_detail' product.slug %}"><img src="{{ product.image.url }}" class="card-img-top"></a>
+                    <div class="card-body">
+                        <h5>{{ product.name }}</h5>
+                        <p>R {{ product.price}}</p>
+                        <a href="{% url 'cart:cart_add' product.id%}" class="btn btn-primary btn-sn">Add to cart</a>
+                        <a href="{% url 'cart:cart_remove' product.id %}" class="btn btn-danger btn-sn">Remove</a>
+
+                    </div>
+
+                </div>
+
+            </div>
+            {% empty %}
+            <p>No products available</p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+        
+         
+</main> 
+
+{% endblock %}

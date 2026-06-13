@@ -1,0 +1,57 @@
+{% extends 'products/base.html' %}
+
+{% block content %}
+
+<div class=" container mt-5">
+
+    <div class="d-flex justify-content-center">
+
+        <h3>Your Cart</h3>
+
+    </div>
+
+    
+
+    {% if cart %}
+
+    
+    <table class="table">
+        
+    <thead>
+        <tr>
+        <th scope="col">#</th>
+        <th scope="col">Product</th>
+        <th scope="col">Quantity</th>
+        <th scope="col">Price</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in cart%}
+        <tr>
+        <th scope="">{{ forloop.counter}}</th>
+        <td>{{ item.product.name }}</td>
+        <td>{{ item.quantity}}</td>
+        <td>{{ item.price }}</td>
+        </tr>
+        
+        {% endfor %}
+    </tbody>
+    </table>
+    <div class="d-flex justify-content-center col-6 justify-content-between">
+
+        <a href="{% url 'orders:order' %}" class="btn btn-success">procced to checkout</a>
+        <h4>Total: R{{ cart.get_total_price}}</h4>
+        
+
+    </div>
+
+    
+
+    {% else %}
+
+    <p>Your Cart Is Em</p>
+
+    {% endif%}
+</div>
+
+{% endblock %}

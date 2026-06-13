@@ -1,0 +1,50 @@
+{% extends 'products/base.html' %}
+
+{% block content %}
+
+<div class="row">
+    <div class="col-md-3">
+        <h5>Categories</h5>
+        <ul class="list-group">
+            {% for cat in categories %}
+            <li class="list-group-items">
+                <a href="{% url 'products:category_filter' cat.slug%}">
+                    {{cat.title}}
+                </a>
+
+            </li>
+            {% endfor %}
+
+        </ul>
+
+    </div>
+    <div class="col-md-9">
+        <div class="row">
+            {% for product in products %}
+
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <a href="{% url 'products:product_detail' product.slug %}"><img src="{{ product.image.url }}" class="card-img-top"></a>
+                    <div class="card-body">
+                        <h5>{{ product.name }}</h5>
+                        <p>R {{ product.price}}</p>
+                        <a href="{% url 'cart:cart_add' product.id%}" class="btn btn-primary btn-sn">Add to cart</a>
+                        <a href="{% url 'cart:cart_remove' product.id %}" class="btn btn-danger btn-sn">Remove</a>
+
+                    </div>
+
+                </div>
+
+            </div>
+            {% empty %}
+            <p>No products available</p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
